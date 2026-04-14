@@ -1,0 +1,20 @@
+{
+  "name": "m5vizion-audit",
+  "version": "1.0.0",
+  "description": "Générateur d'audits PowerPoint pour M5 Vizion",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.3",
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1",
+    "pptxgenjs": "^3.12.0",
+    "qrcode": "^1.5.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

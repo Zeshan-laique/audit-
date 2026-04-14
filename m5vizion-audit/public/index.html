@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M5 Vizion — Générateur d'Audit PowerPoint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-mark">M5 <span>VIZION</span></div>
+      <p class="header-tagline">Générateur d'Audit PowerPoint</p>
+    </div>
+  </header>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">OUTIL INTERNE</div>
+      <h1 class="hero-title">Créez votre audit<br /><em>en 60 secondes</em></h1>
+      <p class="hero-sub">Remplissez le formulaire ci-dessous. L'application génère un PowerPoint professionnel de 5 slides, prêt à envoyer à votre prospect.</p>
+    </div>
+  </section>
+
+  <!-- ── Form ── -->
+  <main class="main-content">
+    <form id="auditForm" novalidate>
+
+      <!-- Section 1: Infos boutique -->
+      <div class="form-section">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <div>
+            <h2 class="section-title">Informations boutique</h2>
+            <p class="section-desc">Les données de base qui apparaîtront sur la cover.</p>
+          </div>
+        </div>
+        <div class="fields-grid fields-3col">
+          <div class="field-group">
+            <label for="boutique">Nom de la boutique <span class="req">*</span></label>
+            <input type="text" id="boutique" name="boutique" placeholder="Ex: Bijoux Lumière" required />
+          </div>
+          <div class="field-group">
+            <label for="url">URL du site <span class="req">*</span></label>
+            <input type="url" id="url" name="url" placeholder="https://www.exemple.com" required />
+          </div>
+          <div class="field-group">
+            <label for="ville">Ville <span class="req">*</span></label>
+            <input type="text" id="ville" name="ville" placeholder="Ex: Bruxelles" required />
+          </div>
+        </div>
+
+        <!-- Secteur -->
+        <div class="field-group mt-6">
+          <label>Secteur <span class="req">*</span></label>
+          <div class="radio-grid">
+            <label class="radio-card">
+              <input type="radio" name="secteur" value="bijouterie" required />
+              <span class="radio-icon">💎</span>
+              <span class="radio-label">Bijouterie</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="secteur" value="cosmetiques" />
+              <span class="radio-icon">✨</span>
+              <span class="radio-label">Cosmétiques</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="secteur" value="cafe" />
+              <span class="radio-icon">☕</span>
+              <span class="radio-label">Café</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="secteur" value="autre" />
+              <span class="radio-icon">🎯</span>
+              <span class="radio-label">Autre</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Freins -->
+      <div class="form-section">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <div>
+            <h2 class="section-title">Les 3 freins identifiés</h2>
+            <p class="section-desc">Décrivez librement chaque frein. L'IA les reformulera en langage impact.</p>
+          </div>
+        </div>
+        <div class="freins-grid">
+          <div class="frein-block frein-1">
+            <div class="frein-header">
+              <span class="frein-badge badge-red">PRIORITÉ 1</span>
+            </div>
+            <label for="frein1">Frein principal <span class="req">*</span></label>
+            <textarea id="frein1" name="frein1" rows="4" placeholder="Ex: La page d'accueil met 8 secondes à charger sur mobile, ce qui fait fuir les visiteurs avant même d'avoir vu les produits..." required></textarea>
+          </div>
+          <div class="frein-block frein-2">
+            <div class="frein-header">
+              <span class="frein-badge badge-orange">PRIORITÉ 2</span>
+            </div>
+            <label for="frein2">Frein secondaire <span class="req">*</span></label>
+            <textarea id="frein2" name="frein2" rows="4" placeholder="Ex: Aucun avis client visible, pas de note Google intégrée, pas de témoignages..." required></textarea>
+          </div>
+          <div class="frein-block frein-3">
+            <div class="frein-header">
+              <span class="frein-badge badge-gold">PRIORITÉ 3</span>
+            </div>
+            <label for="frein3">Frein tertiaire <span class="req">*</span></label>
+            <textarea id="frein3" name="frein3" rows="4" placeholder="Ex: Le bouton de contact n'est pas visible sur mobile et le formulaire est trop long..." required></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Uploads -->
+      <div class="form-section">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <div>
+            <h2 class="section-title">Visuels (optionnels)</h2>
+            <p class="section-desc">Ces images seront intégrées directement dans le PowerPoint.</p>
+          </div>
+        </div>
+        <div class="uploads-grid">
+
+          <div class="upload-zone" id="zone-logo">
+            <input type="file" id="logo" name="logo" accept="image/*" class="file-input" />
+            <div class="upload-ui" data-target="logo">
+              <div class="upload-icon">🏷️</div>
+              <p class="upload-title">Logo client</p>
+              <p class="upload-hint">PNG ou SVG recommandé</p>
+              <button type="button" class="upload-btn">Choisir un fichier</button>
+            </div>
+            <div class="upload-preview hidden" id="preview-logo">
+              <img id="img-logo" alt="Logo" />
+              <button type="button" class="remove-btn" data-target="logo">✕</button>
+            </div>
+          </div>
+
+          <div class="upload-zone" id="zone-screenshot">
+            <input type="file" id="screenshot" name="screenshot" accept="image/*" class="file-input" />
+            <div class="upload-ui" data-target="screenshot">
+              <div class="upload-icon">🖥️</div>
+              <p class="upload-title">Screenshot page d'accueil</p>
+              <p class="upload-hint">PNG ou JPG</p>
+              <button type="button" class="upload-btn">Choisir un fichier</button>
+            </div>
+            <div class="upload-preview hidden" id="preview-screenshot">
+              <img id="img-screenshot" alt="Screenshot" />
+              <button type="button" class="remove-btn" data-target="screenshot">✕</button>
+            </div>
+          </div>
+
+          <div class="upload-zone" id="zone-pagespeed">
+            <input type="file" id="pagespeed" name="pagespeed" accept="image/*" class="file-input" />
+            <div class="upload-ui" data-target="pagespeed">
+              <div class="upload-icon">⚡</div>
+              <p class="upload-title">Capture PageSpeed</p>
+              <p class="upload-hint">PNG ou JPG</p>
+              <button type="button" class="upload-btn">Choisir un fichier</button>
+            </div>
+            <div class="upload-preview hidden" id="preview-pagespeed">
+              <img id="img-pagespeed" alt="PageSpeed" />
+              <button type="button" class="remove-btn" data-target="pagespeed">✕</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="submit-area">
+        <button type="submit" id="submitBtn" class="generate-btn">
+          <span class="btn-icon">⚡</span>
+          <span class="btn-text">Générer le PowerPoint</span>
+        </button>
+        <p class="submit-note">La génération prend environ 10–15 secondes (appel IA inclus)</p>
+      </div>
+
+    </form>
+
+    <!-- Progress overlay -->
+    <div id="progressOverlay" class="progress-overlay hidden">
+      <div class="progress-card">
+        <div class="progress-logo">M5 <span>VIZION</span></div>
+        <div class="progress-spinner"></div>
+        <p class="progress-title" id="progressTitle">Génération en cours…</p>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p class="progress-step" id="progressStep">Initialisation…</p>
+      </div>
+    </div>
+
+    <!-- Success toast -->
+    <div id="successToast" class="toast toast-success hidden">
+      <span>✓</span> Votre PowerPoint a été téléchargé !
+    </div>
+
+    <!-- Error toast -->
+    <div id="errorToast" class="toast toast-error hidden">
+      <span>✕</span> <span id="errorMsg">Une erreur est survenue.</span>
+    </div>
+
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">M5 <span>VIZION</span></div>
+      <p>zeshan@m5vizion.com &nbsp;·&nbsp; +32 2 457 277 &nbsp;·&nbsp; m5vizion.com/fr</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
